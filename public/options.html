@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Domain Tab Grouper</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Domain Tab Grouper</h1>
+        <p class="lead">
+          Tabs whose hostname matches a rule are moved into a named tab group automatically. The first matching rule
+          wins, so put specific patterns above general ones.
+        </p>
+      </header>
+
+      <section class="card" aria-labelledby="add-title">
+        <h2 id="add-title">Add a rule</h2>
+        <form id="add-form" novalidate>
+          <label class="field grow">
+            <span>Domain pattern</span>
+            <input id="new-pattern" type="text" placeholder="*.staging.example.com" autocomplete="off" spellcheck="false" required />
+          </label>
+          <label class="field grow">
+            <span>Group name <small>(optional)</small></span>
+            <input id="new-name" type="text" placeholder="staging" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>Color</span>
+            <select id="new-color"></select>
+          </label>
+          <button type="submit" class="primary">Add rule</button>
+        </form>
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <p class="hint">
+          <code>*</code> matches any characters, including dots. <code>*.staging.example.com</code> matches
+          <code>a.staging.example.com</code> and <code>x.y.staging.example.com</code>, but not <code>staging.example.com</code> itself.
+          Add that host as its own rule if you need it.
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="rules-title">
+        <div class="card-head">
+          <h2 id="rules-title">Rules</h2>
+          <button id="group-all" type="button">Group all open tabs</button>
+        </div>
+        <ul id="rules" class="rules"></ul>
+        <p id="empty" class="empty" hidden>
+          No rules yet. Add one above, for example <code>*.staging.example.com</code>.
+        </p>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
